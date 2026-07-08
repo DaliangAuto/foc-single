@@ -2,6 +2,8 @@
 
 [English](FOC_Single_Spec_EN.md) | 中文 · PDF：[中文](FOC_Single_Spec_CN.pdf) · [English](FOC_Single_Spec_EN.pdf)
 
+> **购买** — 中国大陆（淘宝）：<https://item.taobao.com/item.htm?ft=t&id=1063856776213> · 国际地区：<https://shop.daliangauto.com/>
+
 | 项目 | 内容 |
 |------|------|
 | 副标题 | 单路三相 FOC 无刷电机驱动 · 硬件规格书 |

@@ -13,6 +13,11 @@ STM32G473RCT6 + DRV8323 单路无刷电机 FOC 驱动器固件。目标：**接�
 | 调试 | USART1 CLI over USB-CH340(115200，非阻塞)+ 板载 20kHz scope |
 | 标定存储 | Flash 末页 0x0803F800(CRC，persist blob) |
 
+## 购买
+
+- 中国大陆（淘宝）：<https://item.taobao.com/item.htm?ft=t&id=1063856776213>
+- 国际地区：<https://shop.daliangauto.com/>
+
 ## 快速上手
 
 **构建**（用 STM32CubeIDE 打开本工程直接 Build；或命令行，工具链 STM32CubeIDE 1.19.0）：

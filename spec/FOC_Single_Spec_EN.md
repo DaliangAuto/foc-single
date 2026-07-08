@@ -2,6 +2,8 @@
 
 [中文](FOC_Single_Spec_CN.md) | English · PDF: [English](FOC_Single_Spec_EN.pdf) · [中文](FOC_Single_Spec_CN.pdf)
 
+> **Where to buy** — China (Taobao): <https://item.taobao.com/item.htm?ft=t&id=1063856776213> · International: <https://shop.daliangauto.com/>
+
 | Item | Content |
 |------|------|
 | Subtitle | Single‑channel three‑phase FOC BLDC/PMSM driver · Hardware Specification |
