@@ -32,12 +32,17 @@ STM32_Programmer_CLI -c port=SWD mode=UR -w Debug\FOC_single.elf -v --start
 
 **换电机首次使用**：接好三相 + 霍尔 → `learn`（轴保持自由）→ 完成自动保存 → `cl 1000` 试转。
 
+## 板卡规格书
+
+单路 FOC 驱动板硬件规格（电气、接口、引脚、尺寸）：[中文](spec/FOC_Single_Spec_CN.md) · [English](spec/FOC_Single_Spec_EN.md)（PDF 见 `spec/`）。
+
 ## 仓库结构
 
 ```
 App/            应用固件（分层：bsp_* 驱动层 / foc_*,protect,scope,persist,motor 核心控制层 / app_* 功能层）
 Core/           CubeMX 生成（main/时钟/MX 外设 init；KeepUserCode=true）
 Drivers/        STM32 HAL（生成）
+spec/           板卡规格书（中英 Markdown + PDF + 尺寸图）
 Debug/          make 构建目录（CubeIDE 生成，未纳入版本库）
 ```
 
