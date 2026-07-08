@@ -1,6 +1,12 @@
 # Build output
-/Debug/
 /Release/
+# Debug: 保留 CubeIDE make 编译树(makefile/*.mk/objects.list)，只忽略编译产物
+Debug/FOC_single.*
+Debug/*.stdout
+*.elf
+*.bin
+*.hex
+*.cyclo
 
 # Headless build workspace (kept as a sibling dir, but ignore if nested)
 /.headless_ws/
