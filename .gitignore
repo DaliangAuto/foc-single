@@ -1,0 +1,26 @@
+# Build output
+/Debug/
+/Release/
+
+# Headless build workspace (kept as a sibling dir, but ignore if nested)
+/.headless_ws/
+*.headless_ws/
+
+# Object / build intermediates
+*.o
+*.d
+*.su
+*.lst
+*.map
+
+# Editor / OS
+*.bak
+Thumbs.db
+.DS_Store
+
+# --- 只留纯固件，以下本地保留、不入库 ---
+/docs/
+/tools/
+/scripts/
+/.agents/
+/.claude/
