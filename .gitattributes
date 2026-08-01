@@ -1,0 +1,29 @@
+# Let Git normalise line endings for text, but never touch binaries.
+#
+# Without this, core.autocrlf=true (the common Windows setting) corrupts any
+# binary whose first 8000 bytes contain no NUL byte: Git misdetects it as text
+# and injects CRLF on checkout. Spec PDFs are one regenerate away from hitting
+# this, so declare the binary types up front.
+
+* text=auto
+
+# Documents and design outputs
+*.pdf   binary
+*.xlsx  binary
+*.xls   binary
+*.zip   binary
+*.step  binary
+*.dxf   binary
+
+# Images
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+
+# Firmware build outputs
+*.hex   binary
+*.bin   binary
+*.elf   binary
+*.map   binary
