@@ -17,7 +17,7 @@ Repository: [github.com/DaliangAuto/foc-single](https://github.com/DaliangAuto/f
 
 ## Where to buy
 
-- China (Taobao): <https://item.taobao.com/item.htm?ft=t&id=1063856776213>
+- China (Taobao): <https://item.taobao.com/item.htm?ft=t&id=1066132384249>
 - International: <https://shop.daliangauto.com/>
 
 ## Quick start
@@ -42,6 +42,10 @@ STM32_Programmer_CLI -c port=SWD mode=UR -w Debug\FOC_single.elf -v --start
 ## Board specification
 
 Single-channel FOC driver board hardware spec (electrical, interfaces, pinout, dimensions): [English](spec/FOC_Single_Spec_EN.md) · [中文](spec/FOC_Single_Spec_CN.md) (PDF in `spec/`).
+
+**Hardware Rev. 2.0** adds an encoder interface (SPI absolute + ABZ incremental), MOSFET temperature sensing (NTC), a 3.3 V/5 V-tolerant RC input that accepts PWM/SBUS/CRSF/IBUS, and a 5 V-tolerant external UART. The analog throttle moved from PA6 to PC3, the status LED to PC9 and the user button to PC13.
+
+The firmware targets Rev. 2.0 pinout and works with Hall commutation as before. The Rev. 2.0 *additions* — encoder feedback, NTC over-temperature and the serial RC protocols — are not implemented yet.
 
 ## Repository layout
 
