@@ -266,15 +266,12 @@ void Protect_Task(void)
   }
   g_iq_limit = lim;
 
-  /* LED2: fast blink while faulted. */
+  /* Status LED (PC9, active low): fast blink while faulted. When healthy the
+   * LED belongs to the 2 Hz heartbeat in Board_Loop(), so leave it alone. */
   static uint32_t t = 0;
   if (g_fault)
   {
-    if (HAL_GetTick() - t >= 100u) { t = HAL_GetTick(); HAL_GPIO_TogglePin(LED2_PORT, LED2_PIN); }
-  }
-  else
-  {
-    HAL_GPIO_WritePin(LED2_PORT, LED2_PIN, GPIO_PIN_RESET);
+    if (HAL_GetTick() - t >= 100u) { t = HAL_GetTick(); LED_Toggle(); }
   }
 
   if (g_sys_state != ST_FAULT)

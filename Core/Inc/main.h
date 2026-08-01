@@ -59,6 +59,30 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define BUTTON_Pin GPIO_PIN_13
+#define BUTTON_GPIO_Port GPIOC
+#define buzzer_Pin GPIO_PIN_4
+#define buzzer_GPIO_Port GPIOA
+#define encoder_Z_Pin GPIO_PIN_5
+#define encoder_Z_GPIO_Port GPIOA
+#define OUT_ENABLE_Pin GPIO_PIN_4
+#define OUT_ENABLE_GPIO_Port GPIOC
+#define OUT_CAL_Pin GPIO_PIN_5
+#define OUT_CAL_GPIO_Port GPIOC
+#define IN_FAULT_Pin GPIO_PIN_1
+#define IN_FAULT_GPIO_Port GPIOB
+#define IN_DIR_Pin GPIO_PIN_6
+#define IN_DIR_GPIO_Port GPIOC
+#define IN_MODE_Pin GPIO_PIN_7
+#define IN_MODE_GPIO_Port GPIOC
+#define IN_BRAKE_Pin GPIO_PIN_8
+#define IN_BRAKE_GPIO_Port GPIOC
+#define LED_Pin GPIO_PIN_9
+#define LED_GPIO_Port GPIOC
+#define SPI3_CS_Pin GPIO_PIN_15
+#define SPI3_CS_GPIO_Port GPIOA
+#define SPIC_CS_Pin GPIO_PIN_2
+#define SPIC_CS_GPIO_Port GPIOD
 
 /* USER CODE BEGIN Private defines */
 

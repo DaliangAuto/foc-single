@@ -136,7 +136,9 @@ void Board_Loop(void)
   if (now - last >= 250u)          /* 2 Hz heartbeat + slow telemetry */
   {
     last = now;
-    HAL_GPIO_TogglePin(LED1_PORT, LED1_PIN);
+    /* Rev. 2.0 has one LED (PC9). Protect_Task() owns it while faulted and
+     * blinks it fast, so the heartbeat stands down rather than fighting it. */
+    if (!g_fault) LED_Toggle();
     /* Refresh DRV + sensing snapshots so SWD reads stay live. */
     for (uint8_t a = 0; a <= DRV_REG_CSA_CTRL; a++) g_drv_regs[a] = DRV_ReadReg(a);
     g_nfault = (uint8_t)HAL_GPIO_ReadPin(DRV_NFAULT_PORT, DRV_NFAULT_PIN);

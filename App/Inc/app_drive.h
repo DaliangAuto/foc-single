@@ -9,7 +9,7 @@
  *     IDLE       - safe, motor off (boot default)
  *     LEARN      - auto-commission the connected motor, save, back to IDLE
  *     RUN_PWM    - command from PWM throttle (TIM2_CH4/PA3)
- *     RUN_ANALOG - command from analog throttle (ADC2_IN3/PA6)
+ *     RUN_ANALOG - command from analog throttle (ADC2_IN9/PC3)
  *     RUN_POT    - command from on-board potentiometer (ADC5_IN1/PA8)
  *     RUN_CAN    - command from CAN: vehicle drive frame 0x210 (throttle +
  *                  gear + allow/brake, with timeout), or legacy 0x101 cmd5.

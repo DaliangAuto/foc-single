@@ -147,7 +147,7 @@ void Throttle_Update(void)
   last = now;
 
   /* raw acquisition */
-  g_thr_araw = BspAdc_Read(&hadc2, THROTTLE_ADC_CH);
+  g_thr_araw = BspAdc_ReadThrottleRaw();
 
   uint8_t pwm_ok = 0;
   if ((now - s_pwm_stamp) < 100u && s_period > 100u && s_period < 1000000u)

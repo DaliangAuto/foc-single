@@ -7,8 +7,15 @@
 #include "bsp_adc.h"
 #include "bsp_pins.h"
 
-/* Handles defined in main.c (CubeMX). All four are App-authoritative:
- * re-inited here so a regen of MX_ADCx_Init cannot break sampling. */
+/* Handles for ADC1/4/5 are defined in main.c (CubeMX). All are App-
+ * authoritative: re-inited here so a regen of MX_ADCx_Init cannot break
+ * sampling.
+ *
+ * hadc2 is defined HERE rather than in main.c: the Rev. 2.0 .ioc assigns
+ * PC3 to ADC2_IN9 but leaves the ADC2 peripheral itself disabled, so CubeMX
+ * emits neither MX_ADC2_Init() nor the handle. Owning it in the BSP keeps the
+ * throttle working regardless of how ADC2 is toggled in CubeMX. */
+ADC_HandleTypeDef hadc2;
 
 static void adc_base_init(ADC_HandleTypeDef *h, ADC_TypeDef *inst, uint32_t scan)
 {
@@ -64,6 +71,15 @@ void BspAdc_InjectedStop(void)  { HAL_ADCEx_InjectedStop_IT(&hadc1);  }
 
 void BspAdc_Adc2Init(void)
 {
+  /* PC3 -> analog (ADC2_IN9). MX_GPIO_Init already does this, but ADC2 is not
+   * a generated peripheral any more, so keep the pin setup next to its owner. */
+  GPIO_InitTypeDef g = {0};
+  g.Pin  = GPIO_PIN_3;
+  g.Mode = GPIO_MODE_ANALOG;
+  g.Pull = GPIO_NOPULL;
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  HAL_GPIO_Init(GPIOC, &g);
+
   __HAL_RCC_ADC12_CLK_ENABLE();
   adc_base_init(&hadc2, ADC2, ADC_SCAN_DISABLE);
 }
@@ -89,12 +105,12 @@ void BspAdc_Adc5Init(void)
   adc_base_init(&hadc5, ADC5, ADC_SCAN_DISABLE);
 }
 
-uint16_t BspAdc_Read(ADC_HandleTypeDef *h, uint32_t ch)
+static uint16_t adc_read_st(ADC_HandleTypeDef *h, uint32_t ch, uint32_t st)
 {
   ADC_ChannelConfTypeDef s = {0};
   s.Channel      = ch;
   s.Rank         = ADC_REGULAR_RANK_1;
-  s.SamplingTime = ADC_SAMPLETIME_92CYCLES_5;   /* accuracy over speed */
+  s.SamplingTime = st;
   s.SingleDiff   = ADC_SINGLE_ENDED;
   s.OffsetNumber = ADC_OFFSET_NONE;
   s.Offset       = 0;
@@ -109,9 +125,22 @@ uint16_t BspAdc_Read(ADC_HandleTypeDef *h, uint32_t ch)
   return v;
 }
 
+uint16_t BspAdc_Read(ADC_HandleTypeDef *h, uint32_t ch)
+{
+  return adc_read_st(h, ch, ADC_SAMPLETIME_92CYCLES_5);  /* accuracy > speed */
+}
+
 uint16_t BspAdc_ReadVbusRaw(void)
 {
   return BspAdc_Read(&hadc4, VBUS_ADC_CH);      /* ADC4_IN3 / PB12 */
+}
+
+uint16_t BspAdc_ReadThrottleRaw(void)
+{
+  /* ADC2_IN9 / PC3. The 10k-into-20k divider gives ~6.7 kOhm source
+   * impedance; config table V2.0 section 4 requires >= 247.5 cycles or the
+   * sample-and-hold cap does not fill and the reading sits low and jittery. */
+  return adc_read_st(&hadc2, THROTTLE_ADC_CH, ADC_SAMPLETIME_247CYCLES_5);
 }
 
 uint16_t BspAdc_ReadPhaseRaw(uint8_t phase)

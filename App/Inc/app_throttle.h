@@ -1,7 +1,7 @@
 /**
  ******************************************************************************
  * @file    app_throttle.h
- * @brief   [L2/app] Throttle input: analog (ADC2_IN3/PA6) + PWM (TIM2_CH4/
+ * @brief   [L2/app] Throttle input: analog (ADC2_IN9/PC3) + PWM (TIM2_CH4/
  *          PA3), deadband + slew + source select. Output normalized 0..1.
  ******************************************************************************
  */
